@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AXON — Super Final (English + Urdu)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="brand">
+        <div class="logo">AX</div>
+        <div class="titleblock">
+          <div class="title">AXON</div>
+          <div class="subtitle">Calm • Respectful • Assistant</div>
+        </div>
+      </div>
+
+      <div class="status">
+        <div id="led" class="dot"></div>
+        <div class="status-text">
+          <div id="stateText">Idle</div>
+          <div class="small">Wake words: <strong>Axon</strong>, <strong>Jarvis</strong></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnStart" class="primary">Start AXON</button>
+        <button id="btnStop">Stop</button>
+        <button id="openPalette">Command Palette</button>
+      </div>
+
+      <div class="section small">
+        <div id="essentialList">
+          <button data-cmd="time">Time</button>
+          <button data-cmd="weather">Weather</button>
+          <button data-cmd="joke">Joke</button>
+          <button data-cmd="notes read">Read my notes</button>
+        </div>
+      </div>
+
+      <div class="section small">
+        <div class="small">Language Mode</div>
+        <label><input type="radio" name="langMode" value="en" id="langEn" checked> English</label><br/>
+        <label><input type="radio" name="langMode" value="ur" id="langUr"> Urdu</label>
+      </div>
+
+      <div class="section small">
+        <div class="small">Settings</div>
+        <label><input type="checkbox" id="toggleMute"> Mute voice</label><br/>
+        <label><input type="checkbox" id="toggleDark"> Dark mode</label>
+      </div>
+
+      <div class="section small">
+        Tips: Use Chrome/Edge. Click <strong>Start AXON</strong> and allow mic.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="screen">
+        <div id="log" class="log"></div>
+
+        <div class="statusbar">
+          <div id="glow" class="glow-circle" aria-hidden="true"></div>
+          <div class="info">
+            <div id="lastHeard">Awaiting wake word...</div>
+            <div id="substatus" class="small">Status: idle</div>
+          </div>
+          <div class="controls-right">
+            <label>Rate <input id="rate" type="range" min="0.7" max="1.15" step="0.05" value="0.92"></label>
+            <label>Pitch <input id="pitch" type="range" min="0.7" max="1.15" step="0.05" value="0.95"></label>
+          </div>
+        </div>
+
+        <div id="visualizer" class="visualizer" aria-hidden="true">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="palette" class="palette" hidden>
+    <div class="palette-inner">
+      <input id="paletteSearch" placeholder="Type to search commands (eg. open youtube, translate)" />
+      <div id="paletteList" class="palette-list"></div>
+      <button id="closePalette">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
